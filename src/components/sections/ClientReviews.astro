@@ -1,0 +1,275 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import TestimonialCard from '../cards/TestimonialCard.astro';
+import MetricCard from '../cards/MetricCard.astro';
+import poolBeforeImg from '../../assets/projects/project-pool-before.png';
+import poolAfterImg from '../../assets/projects/project-pool-after.png';
+
+const testimonials = [
+  {
+    clientName: 'Joe',
+    quote: 'Brick Paver Pros exceeded our expectations from the initial visit through completion. Tom kept everything transparent and straightforward, offered helpful suggestions, and delivered on schedule. The crew was professional, kept the site clean every day, and built our pool and patio with outstanding quality.',
+  },
+  {
+    clientName: 'Rich',
+    quote: 'Having their own experienced crews on site every day made all the difference. From pool coping and patio layout to drainage and finishing details, the communication was clear and the workmanship was top notch.',
+  },
+  {
+    clientName: 'Chris',
+    quote: 'One contractor handled our entire backyard renovation without any handoffs or delays. The crew paid close attention to every detail and left us with an outdoor space our family enjoys every day.',
+  },
+];
+
+const metrics = [
+  { value: '★★★★★', label: 'Rating 4.8', isStars: true },
+  { value: '100%', label: 'Satisfaction guarantee', isStars: false },
+  { value: '★★★★★', label: 'Excellent service rating', isStars: true },
+];
+---
+
+<section id="reviews" class="section client-reviews">
+  <div class="container">
+    <!-- Top Header -->
+    <div class="client-reviews__header">
+      <div class="client-reviews__header-left">
+        <div class="client-reviews__eyebrow-group">
+          <span class="client-reviews__eyebrow">Client Reviews</span>
+          <span class="client-reviews__eyebrow-line" aria-hidden="true"></span>
+        </div>
+        <h2 class="client-reviews__heading">What New Jersey Homeowners Say</h2>
+      </div>
+      <Button href="#portfolio" variant="primary" size="md">View Our Project Gallery</Button>
+    </div>
+
+    <!-- Green Review Card -->
+    <div class="client-reviews__card">
+      <!-- Left Stacked Before/After Photos -->
+      <div class="client-reviews__photos">
+        <div class="client-reviews__photo-wrap">
+          <Image
+            src={poolBeforeImg}
+            alt="Pool renovation before construction"
+            class="client-reviews__photo"
+            widths={[420, 640]}
+            sizes="(max-width: 1023px) 100vw, 35vw"
+          />
+        </div>
+        <div class="client-reviews__photo-wrap">
+          <Image
+            src={poolAfterImg}
+            alt="Completed pool and paver patio renovation"
+            class="client-reviews__photo"
+            widths={[420, 640]}
+            sizes="(max-width: 1023px) 100vw, 35vw"
+          />
+        </div>
+      </div>
+
+      <!-- Right Testimonial Carousel -->
+      <div class="client-reviews__carousel">
+        <div class="client-reviews__slides">
+          {testimonials.map((t, index) => (
+            <div
+              class:list={['client-reviews__slide', { 'is-active': index === 0 }]}
+              data-review-slide={index}
+              aria-hidden={index !== 0 ? 'true' : 'false'}
+            >
+              <TestimonialCard
+                quote={t.quote}
+                clientName={t.clientName}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div class="client-reviews__nav">
+          <button type="button" class="review-arrow" id="review-prev" aria-label="Previous review">
+            ←
+          </button>
+          <button type="button" class="review-arrow" id="review-next" aria-label="Next review">
+            →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics Row -->
+    <div class="client-reviews__metrics">
+      {metrics.map(m => (
+        <MetricCard value={m.value} label={m.label} isStars={m.isStars} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const reviewSlides = document.querySelectorAll<HTMLElement>('.client-reviews__slide');
+  const prevBtn = document.getElementById('review-prev');
+  const nextBtn = document.getElementById('review-next');
+  let activeReview = 0;
+
+  function showReview(index: number) {
+    const total = reviewSlides.length;
+    if (!total) return;
+    activeReview = (index + total) % total;
+    reviewSlides.forEach((slide, i) => {
+      const isCurrent = i === activeReview;
+      slide.classList.toggle('is-active', isCurrent);
+      slide.setAttribute('aria-hidden', isCurrent ? 'false' : 'true');
+    });
+  }
+
+  prevBtn?.addEventListener('click', () => showReview(activeReview - 1));
+  nextBtn?.addEventListener('click', () => showReview(activeReview + 1));
+</script>
+
+<style>
+  .client-reviews {
+    background-color: var(--color-white);
+  }
+
+  .client-reviews__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .client-reviews__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .client-reviews__eyebrow {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--color-dark);
+  }
+
+  .client-reviews__eyebrow-line {
+    display: block;
+    width: 112px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .client-reviews__heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.625rem);
+    line-height: 47px;
+    color: var(--color-dark);
+  }
+
+  .client-reviews__card {
+    background-color: var(--color-primary);
+    border-radius: var(--radius-card);
+    padding: 24px 36px 24px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 380px) 1fr;
+    gap: 44px;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .client-reviews__photos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .client-reviews__photo-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+
+  .client-reviews__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .client-reviews__carousel {
+    position: relative;
+    padding: 12px 0;
+  }
+
+  .client-reviews__slide {
+    display: none;
+  }
+
+  .client-reviews__slide.is-active {
+    display: block;
+  }
+
+  .client-reviews__nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .review-arrow {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: var(--color-white);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .review-arrow:hover {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+  }
+
+  .client-reviews__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 1023px) {
+    .client-reviews__header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .client-reviews__card {
+      grid-template-columns: 1fr;
+      padding: 24px;
+      gap: 28px;
+    }
+
+    .client-reviews__photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .client-reviews__photos {
+      grid-template-columns: 1fr;
+    }
+
+    .client-reviews__metrics {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+</style>

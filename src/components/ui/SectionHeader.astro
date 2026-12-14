@@ -1,0 +1,135 @@
+---
+export interface Props {
+  eyebrow: string;
+  heading: string;
+  subtext?: string;
+  align?: 'left' | 'center';
+  theme?: 'light' | 'dark';
+}
+
+const {
+  eyebrow,
+  heading,
+  subtext,
+  align = 'center',
+  theme = 'light',
+} = Astro.props;
+---
+
+<div class:list={['section-header', `section-header--${align}`, `section-header--${theme}`]}>
+  <span class="section-header__eyebrow">{eyebrow}</span>
+  <svg class="section-header__underline" width="200" height="8" viewBox="0 0 200 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0 4C20 1 40 7 60 4C80 1 100 7 120 4C140 1 160 7 180 4C190 2.5 195 3 200 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+  </svg>
+  <h2 class="section-header__heading">{heading}</h2>
+  {subtext && <p class="section-header__subtext">{subtext}</p>}
+</div>
+
+<style>
+  .section-header {
+    margin-bottom: 48px;
+  }
+
+  .section-header--center {
+    text-align: center;
+  }
+
+  .section-header--left {
+    text-align: left;
+  }
+
+  /* Eyebrow */
+  .section-header__eyebrow {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  /* Underline decoration */
+  .section-header__underline {
+    display: block;
+    margin-bottom: 16px;
+    width: 200px;
+  }
+
+  .section-header--center .section-header__underline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Heading */
+  .section-header__heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    line-height: 1.15;
+    margin-bottom: 0;
+  }
+
+  /* Subtext */
+  .section-header__subtext {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    margin-top: 16px;
+    max-width: 700px;
+  }
+
+  .section-header--center .section-header__subtext {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Light theme — green eyebrow, dark heading */
+  .section-header--light .section-header__eyebrow {
+    color: var(--color-primary);
+  }
+
+  .section-header--light .section-header__underline {
+    color: var(--color-primary);
+  }
+
+  .section-header--light .section-header__heading {
+    color: var(--color-dark);
+  }
+
+  .section-header--light .section-header__subtext {
+    color: var(--color-body-grey);
+  }
+
+  /* Dark theme — gold eyebrow, white heading */
+  .section-header--dark .section-header__eyebrow {
+    color: var(--color-gold);
+  }
+
+  .section-header--dark .section-header__underline {
+    color: var(--color-gold);
+  }
+
+  .section-header--dark .section-header__heading {
+    color: var(--color-white);
+  }
+
+  .section-header--dark .section-header__subtext {
+    color: var(--color-cream);
+  }
+
+  @media (max-width: 767px) {
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-header__eyebrow {
+      font-size: 16px;
+    }
+
+    .section-header__underline {
+      width: 140px;
+    }
+  }
+</style>

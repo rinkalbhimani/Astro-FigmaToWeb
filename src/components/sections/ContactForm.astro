@@ -1,0 +1,573 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import contactBgImg from '../../assets/services/service-landscape-design.jpg';
+
+const steps = [
+  { id: 1, label: '1. Contact' },
+  { id: 2, label: '2. Services' },
+  { id: 3, label: '3. Add Ons' },
+  { id: 4, label: '4. Referral' },
+  { id: 5, label: '5. Timeline' },
+  { id: 6, label: '6. Review' },
+];
+
+const serviceOptions = [
+  'Paver Installation',
+  'Hardscaping',
+  'Pool Renovations',
+  'Landscape Design',
+  'Drainage & Grading',
+  'Outdoor Living',
+];
+---
+
+<section id="contact" class="section contact-section" aria-label="Request an estimate">
+  <Image
+    src={contactBgImg}
+    alt="Custom landscaped New Jersey residence"
+    class="contact-section__bg"
+    widths={[768, 1280, 1728]}
+    sizes="100vw"
+  />
+  <div class="contact-section__overlay" aria-hidden="true"></div>
+
+  <div class="container contact-section__inner">
+    <div class="contact-card">
+      <!-- Left Info Column -->
+      <div class="contact-card__info">
+        <div class="contact-card__eyebrow-group">
+          <span class="contact-card__eyebrow">Request an Estimate</span>
+          <span class="contact-card__eyebrow-line" aria-hidden="true"></span>
+        </div>
+
+        <h2 class="contact-card__heading">
+          One Contractor.<br />Organized Plan.<br />Reliable Number to Call.
+        </h2>
+
+        <div class="contact-card__copy">
+          <p>
+            Start your journey to brick paver installation in NJ with a hardscape, pool,
+            landscape, lighting, and drainage project with an on-site estimate.
+          </p>
+          <p>
+            We will visit your property for a rigorous review to understand your goals, improve the
+            project plan, and prepare a clear written scope.
+          </p>
+        </div>
+
+        <ul class="contact-card__details">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6.62 7.79C7.06 8.68 7.65 9.5 8.38 10.23C9.11 10.96 9.93 11.55 10.82 11.99L11.75 11.07C11.86 10.96 12.02 10.92 12.16 10.96C12.63 11.11 13.14 11.19 13.67 11.19C13.9 11.19 14.08 11.37 14.08 11.6V13.67C14.08 13.9 13.9 14.08 13.67 14.08C7.63 14.08 2.75 9.2 2.75 3.17C2.75 2.94 2.93 2.75 3.17 2.75H5.25C5.48 2.75 5.67 2.94 5.67 3.17C5.67 3.69 5.74 4.2 5.89 4.68C5.94 4.82 5.9 4.97 5.78 5.09L4.87 6.01" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <a href="tel:7328661661">732-866-1661</a>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M9 1.5C6.1 1.5 3.75 3.85 3.75 6.75C3.75 10.69 9 16.5 9 16.5S14.25 10.69 14.25 6.75C14.25 3.85 11.9 1.5 9 1.5Z" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="9" cy="6.75" r="2.25" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            <span>Paver Patio NJ 953 Rt. 33, 1st Floor,<br />Unit 3 Freehold, NJ 07728</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right Multi-Step Form Column -->
+      <div class="contact-card__form-col">
+        <h3 class="contact-card__form-title">Let's Talk About Your Project</h3>
+        <p class="contact-card__form-sub">
+          Tell us about your property and what you are looking to renovate or build. Our team will
+          review the information and contact you to discuss the next steps.
+        </p>
+
+        <!-- Step Tabs -->
+        <div class="wizard-tabs" role="tablist" aria-label="Estimate form steps">
+          {steps.map((step, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['wizard-tab', { 'is-active': idx === 0 }]}
+              data-step-tab={step.id}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              {step.label}
+            </button>
+          ))}
+        </div>
+
+        <form class="contact-form" id="estimate-form" novalidate>
+          <!-- Honeypot field for spam bots (visually hidden) -->
+          <div class="contact-form__hp" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <!-- Step 1: Contact -->
+          <div class="wizard-panel is-active" data-step-panel="1">
+            <div class="contact-form__row">
+              <input id="contact-name" name="name" type="text" placeholder="Full Name *" required aria-label="Full Name" />
+              <input id="contact-phone" name="phone" type="tel" placeholder="Phone *" required aria-label="Phone" />
+            </div>
+            <input id="contact-email" name="email" type="email" placeholder="Email *" required aria-label="Email" />
+            <input id="contact-address" name="address" type="text" placeholder="Project Address *" required aria-label="Project Address" />
+            <div class="contact-form__row">
+              <input id="contact-city" name="city" type="text" placeholder="City *" required aria-label="City" />
+              <input id="contact-zip" name="zip" type="text" placeholder="ZIP Code *" required aria-label="ZIP Code" />
+            </div>
+          </div>
+
+          <!-- Step 2: Services -->
+          <div class="wizard-panel" data-step-panel="2" hidden>
+            <div class="wizard-checks">
+              {serviceOptions.map(opt => (
+                <label class="wizard-check">
+                  <input type="checkbox" name="services" value={opt} />
+                  <span>{opt}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 3: Add Ons -->
+          <div class="wizard-panel" data-step-panel="3" hidden>
+            <div class="wizard-checks">
+              <label class="wizard-check"><input type="checkbox" name="addons" value="Landscape Lighting" /><span>Landscape Lighting</span></label>
+              <label class="wizard-check"><input type="checkbox" name="addons" value="Fire Pit / Fireplace" /><span>Fire Pit / Fireplace</span></label>
+              <label class="wizard-check"><input type="checkbox" name="addons" value="Outdoor Kitchen" /><span>Outdoor Kitchen</span></label>
+              <label class="wizard-check"><input type="checkbox" name="addons" value="Drainage Upgrade" /><span>Drainage Upgrade</span></label>
+            </div>
+          </div>
+
+          <!-- Step 4: Referral -->
+          <div class="wizard-panel" data-step-panel="4" hidden>
+            <select name="referral" aria-label="How did you hear about us?">
+              <option value="">How did you hear about us?</option>
+              <option value="Google">Google Search</option>
+              <option value="Houzz">Houzz</option>
+              <option value="Referral">Friend / Neighbor Referral</option>
+              <option value="Social Media">Facebook / Instagram</option>
+            </select>
+          </div>
+
+          <!-- Step 5: Timeline -->
+          <div class="wizard-panel" data-step-panel="5" hidden>
+            <select name="timeline" aria-label="Target project timeline">
+              <option value="">Target project timeline?</option>
+              <option value="Immediately">As soon as possible</option>
+              <option value="1-3 Months">Within 1–3 months</option>
+              <option value="3-6 Months">Within 3–6 months</option>
+              <option value="Planning">Planning ahead</option>
+            </select>
+          </div>
+
+          <!-- Step 6: Review -->
+          <div class="wizard-panel" data-step-panel="6" hidden>
+            <textarea name="notes" rows="4" placeholder="Any additional project details or questions?" aria-label="Project details"></textarea>
+          </div>
+
+          <p class="contact-form__status" id="contact-status" role="status" aria-live="polite"></p>
+
+          <div class="contact-form__footer">
+            <Button type="button" variant="primary" size="md" class="contact-form__next" id="wizard-next-btn">
+              Continue To Services
+            </Button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { validateContactPayload } from '../../lib/validation/contact';
+
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-step-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-step-panel]');
+  const nextBtn = document.querySelector<HTMLButtonElement>('.contact-form__next');
+  const nextBtnText = nextBtn?.querySelector('.btn__text');
+  const form = document.getElementById('estimate-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('contact-status');
+
+  const buttonLabels: Record<number, string> = {
+    1: 'Continue To Services',
+    2: 'Continue To Add Ons',
+    3: 'Continue To Referral',
+    4: 'Continue To Timeline',
+    5: 'Continue To Review',
+    6: 'Submit Estimate Request',
+  };
+
+  let currentStep = 1;
+  let isSubmitting = false;
+  const formStartedAt = Date.now();
+
+  function setStatus(message: string, isError = false) {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.classList.toggle('contact-form__status--error', isError);
+  }
+
+  function setLoading(loading: boolean) {
+    isSubmitting = loading;
+    if (!nextBtn) return;
+    nextBtn.disabled = loading;
+    nextBtn.setAttribute('aria-busy', loading ? 'true' : 'false');
+    if (nextBtnText) {
+      nextBtnText.textContent = loading ? 'Sending...' : (buttonLabels[currentStep] ?? 'Continue');
+    }
+  }
+
+  function setStep(step: number) {
+    currentStep = step;
+    tabs.forEach(tab => {
+      const id = Number(tab.dataset.stepTab);
+      const active = id === step;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    panels.forEach(panel => {
+      const id = Number(panel.dataset.stepPanel);
+      const active = id === step;
+      panel.classList.toggle('is-active', active);
+      panel.hidden = !active;
+    });
+    if (nextBtnText && !isSubmitting) {
+      nextBtnText.textContent = buttonLabels[step] ?? 'Continue';
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (isSubmitting) return;
+      setStep(Number(tab.dataset.stepTab));
+    });
+  });
+
+  function collectFormPayload() {
+    if (!form) return {};
+    const fd = new FormData(form);
+    return {
+      name: String(fd.get('name') ?? ''),
+      phone: String(fd.get('phone') ?? ''),
+      email: String(fd.get('email') ?? ''),
+      address: String(fd.get('address') ?? ''),
+      city: String(fd.get('city') ?? ''),
+      zip: String(fd.get('zip') ?? ''),
+      services: fd.getAll('services').map(String),
+      addons: fd.getAll('addons').map(String),
+      referral: String(fd.get('referral') ?? ''),
+      timeline: String(fd.get('timeline') ?? ''),
+      notes: String(fd.get('notes') ?? ''),
+      website: String(fd.get('website') ?? ''),
+      startedAt: formStartedAt,
+    };
+  }
+
+  nextBtn?.addEventListener('click', async () => {
+    if (isSubmitting || !form) return;
+    setStatus('');
+
+    if (currentStep === 1) {
+      const check = validateContactPayload(collectFormPayload());
+      if (!check.valid) {
+        const firstMsg = Object.values(check.errors)[0] || 'Please complete all required contact fields.';
+        setStatus(firstMsg, true);
+        form.reportValidity();
+        return;
+      }
+    }
+
+    if (currentStep < 6) {
+      setStep(currentStep + 1);
+      return;
+    }
+
+    const payload = collectFormPayload();
+    const validation = validateContactPayload(payload);
+    if (!validation.valid) {
+      setStep(1);
+      const firstMsg = Object.values(validation.errors)[0] || 'Please complete all required contact fields.';
+      setStatus(firstMsg, true);
+      form.reportValidity();
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || !result.ok) {
+        setStatus(
+          result.error || 'Unable to submit your request right now. Please try again.',
+          true
+        );
+        return;
+      }
+
+      setStatus(
+        result.message || 'Thank you! Your estimate request has been sent. Our team will contact you shortly.',
+        false
+      );
+      form.reset();
+      setStep(1);
+    } catch {
+      setStatus('Network error. Please check your connection or call 732-866-1661.', true);
+    } finally {
+      setLoading(false);
+    }
+  });
+</script>
+
+<style>
+  .contact-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-section__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .contact-section__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.35);
+  }
+
+  .contact-section__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .contact-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-card);
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.25fr;
+    gap: 56px;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Left Column */
+  .contact-card__info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-card__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .contact-card__eyebrow {
+    font-size: 16px;
+    color: var(--color-dark);
+  }
+
+  .contact-card__eyebrow-line {
+    display: block;
+    width: 150px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .contact-card__heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    line-height: 1.18;
+    color: var(--color-dark);
+    margin-bottom: 20px;
+  }
+
+  .contact-card__copy {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--color-body-grey);
+    margin-bottom: 32px;
+  }
+
+  .contact-card__details {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-card__details li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--color-dark);
+  }
+
+  .contact-card__details svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--color-dark);
+  }
+
+  /* Right Column */
+  .contact-card__form-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.4vw, 2.15rem);
+    color: var(--color-dark);
+    margin-bottom: 8px;
+  }
+
+  .contact-card__form-sub {
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--color-body-grey);
+    margin-bottom: 24px;
+  }
+
+  .wizard-tabs {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #e6e6e6;
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+
+  .wizard-tab {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-body-grey);
+    padding: 10px 4px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .wizard-tab.is-active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .wizard-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .wizard-panel[hidden] {
+    display: none;
+  }
+
+  .contact-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .contact-form input[type='text'],
+  .contact-form input[type='tel'],
+  .contact-form input[type='email'],
+  .contact-form select,
+  .contact-form textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #e2e2e2;
+    border-radius: var(--radius-input);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--color-dark);
+    background-color: var(--color-white);
+  }
+
+  .contact-form input:focus,
+  .contact-form select:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+
+  .wizard-checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .wizard-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid #e2e2e2;
+    border-radius: var(--radius-input);
+    font-size: 14px;
+    color: var(--color-dark);
+    cursor: pointer;
+  }
+
+  .contact-form__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .contact-form__status {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary);
+    min-height: 20px;
+    margin: 12px 0 0;
+  }
+
+  .contact-form__status--error {
+    color: #b91c1c;
+  }
+
+  .contact-form__footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 1023px) {
+    .contact-card {
+      grid-template-columns: 1fr;
+      padding: 32px 24px;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .contact-form__row,
+    .wizard-checks {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-form__footer {
+      justify-content: stretch;
+    }
+
+    .contact-form__footer :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

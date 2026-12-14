@@ -1,0 +1,151 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  badgeText: string;
+  tags: string[];
+  image: ImageMetadata;
+  variant?: 'dark' | 'forest';
+}
+
+const {
+  title,
+  description,
+  badgeText,
+  tags,
+  image,
+  variant = 'dark',
+} = Astro.props;
+---
+
+<article class:list={['project-card', `project-card--${variant}`]}>
+  <div class="project-card__media">
+    <Image
+      src={image}
+      alt={`${title} — ${badgeText}`}
+      class="project-card__img"
+      widths={[480, 720]}
+      sizes="(max-width: 767px) 100vw, 42vw"
+    />
+    <span class="project-card__badge">{badgeText}</span>
+  </div>
+
+  <div class="project-card__body">
+    <div class="project-card__icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 18H20M6 14L10 9L14 13L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h3 class="project-card__title">{title}</h3>
+    <p class="project-card__desc">{description}</p>
+    <div class="project-card__tags">
+      {tags.map(tag => (
+        <span class="project-card__tag">{tag}</span>
+      ))}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    border-radius: 16px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 520px) 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .project-card--dark {
+    background-color: #231f20;
+  }
+
+  .project-card--forest {
+    background-color: #111e16;
+  }
+
+  .project-card__media {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .project-card__badge {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-white);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  }
+
+  .project-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: 24px;
+  }
+
+  .project-card__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .project-card__title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--color-white);
+    margin-bottom: 12px;
+  }
+
+  .project-card__desc {
+    font-size: 15px;
+    line-height: 23px;
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 24px;
+    max-width: 580px;
+  }
+
+  .project-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .project-card__tag {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 5px 14px;
+  }
+
+  @media (max-width: 1023px) {
+    .project-card {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .project-card__body {
+      padding-right: 0;
+    }
+  }
+</style>

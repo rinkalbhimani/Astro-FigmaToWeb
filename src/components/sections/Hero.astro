@@ -1,0 +1,301 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import heroBanner1 from '../../assets/hero/hero-banner-1.png';
+
+export interface HeroSlide {
+  eyebrow: string;
+  heading: string;
+  subtext: string;
+  imageLabel: string;
+}
+
+const slides: HeroSlide[] = [
+  {
+    eyebrow: 'New Jersey Pavers, Hardscaping & Inground Pools',
+    heading: 'Paver Patio NJ Installation, Hardscaping & Pool Renovations',
+    subtext: 'Hardscaping Services - Landscape Lighting - Complete Pool & Backyard Transformations - Drainage - & Much More',
+    imageLabel: 'Hero Banner 1 — Custom Paver Patio & Poolside',
+  },
+  {
+    eyebrow: 'New Jersey Pavers, Hardscaping & Inground Pools',
+    heading: 'Complete Pool & Backyard Transformations',
+    subtext: 'One Contractor - In House Crews & Equipment - Zero Subcontractors - Licensed NJ HIC #13VH02598900',
+    imageLabel: 'Hero Banner 2 — Resort-Style Backyard',
+  },
+  {
+    eyebrow: 'New Jersey Pavers, Hardscaping & Inground Pools',
+    heading: 'Precision Stonework & Landscape Architecture',
+    subtext: 'Retaining Walls - Walkways - Driveways - Drainage Systems - Outdoor Lighting & Custom Patios',
+    imageLabel: 'Hero Banner 3 — Stone Walkway & Landscaping',
+  },
+  {
+    eyebrow: 'New Jersey Pavers, Hardscaping & Inground Pools',
+    heading: 'Elevated Outdoor Living Across Central New Jersey',
+    subtext: 'Serving Monmouth, Ocean, and Middlesex Counties for Hardscaping & Statewide NJ for Pool Renovations',
+    imageLabel: 'Hero Banner 4 — Outdoor Kitchen & Fire Pit',
+  },
+];
+---
+
+<section class="hero" aria-label="Featured outdoor living showcase">
+  <div class="hero__slides" id="hero-slides">
+    {slides.map((slide, index) => (
+      <div
+        class:list={['hero__slide', { 'is-active': index === 0 }]}
+        data-slide={index}
+        aria-hidden={index !== 0 ? 'true' : 'false'}
+      >
+        <Image
+          src={heroBanner1}
+          alt={slide.imageLabel}
+          class="hero__bg-image"
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'auto'}
+          widths={[768, 1280, 1728]}
+          sizes="100vw"
+        />
+        <div class="hero__overlay" aria-hidden="true"></div>
+        <div class="container hero__content-wrap">
+          <div class="hero__content">
+            <div class="hero__eyebrow-group">
+              <span class="hero__eyebrow">{slide.eyebrow}</span>
+              <span class="hero__eyebrow-line" aria-hidden="true"></span>
+            </div>
+            <h1 class="hero__heading">{slide.heading}</h1>
+            <p class="hero__subtext">{slide.subtext}</p>
+            <div class="hero__actions">
+              <Button href="#contact" variant="primary" size="md">Get an Estimate from Us</Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Slide Controls -->
+  <div class="container hero__controls-wrap">
+    <div class="hero__controls" role="tablist" aria-label="Hero slide navigation">
+      {slides.map((_, index) => (
+        <button
+          type="button"
+          class:list={['hero__dot', { 'is-active': index === 0 }]}
+          data-dot={index}
+          aria-label={`Show slide ${index + 1}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          role="tab"
+        ></button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const slideEls = document.querySelectorAll<HTMLElement>('.hero__slide');
+  const dotEls = document.querySelectorAll<HTMLButtonElement>('.hero__dot');
+  let currentSlide = 0;
+
+  function goToSlide(index: number) {
+    slideEls.forEach((slide, i) => {
+      const active = i === index;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+    });
+    dotEls.forEach((dot, i) => {
+      const active = i === index;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    currentSlide = index;
+  }
+
+  dotEls.forEach((dot, index) => {
+    dot.addEventListener('click', () => goToSlide(index));
+  });
+
+  if (slideEls.length > 1) {
+    setInterval(() => {
+      goToSlide((currentSlide + 1) % slideEls.length);
+    }, 6500);
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    width: 100%;
+    height: min(1010px, calc(100vh - 138px));
+    min-height: 620px;
+    background-color: var(--color-dark);
+    overflow: hidden;
+  }
+
+  .hero__slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-slow), visibility var(--transition-slow);
+    display: flex;
+    align-items: center;
+  }
+
+  .hero__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+  }
+
+  .hero__bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.68) 0%,
+      rgba(0, 0, 0, 0.28) 65%,
+      rgba(0, 0, 0, 0.12) 100%
+    );
+    z-index: 1;
+  }
+
+  .hero__content-wrap {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero__content {
+    max-width: 960px;
+  }
+
+  .hero__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .hero__eyebrow {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 29px;
+    color: var(--color-white);
+  }
+
+  .hero__eyebrow-line {
+    display: block;
+    width: 406px;
+    max-width: 100%;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .hero__heading {
+    color: var(--color-white);
+    font-size: clamp(2.5rem, 4.75vw, 5.125rem);
+    line-height: 1.085;
+    margin-bottom: 36px;
+  }
+
+  .hero__subtext {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 29px;
+    color: var(--color-white);
+    max-width: 920px;
+    margin-bottom: 36px;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .hero__controls-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 36px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .hero__controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+  }
+
+  .hero__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .hero__dot.is-active {
+    background-color: var(--color-gold);
+    transform: scale(1.2);
+  }
+
+  @media (max-width: 1023px) {
+    .hero {
+      height: 70vh;
+      min-height: 540px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      height: auto;
+      min-height: 540px;
+      padding: 80px 0 88px;
+    }
+
+    .hero__slide {
+      align-items: center;
+    }
+
+    .hero__overlay {
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.8) 0%,
+        rgba(0, 0, 0, 0.55) 100%
+      );
+    }
+
+    .hero__subtext {
+      font-size: 16px;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

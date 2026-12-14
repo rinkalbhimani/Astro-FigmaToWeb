@@ -1,0 +1,124 @@
+---
+export interface Props {
+  id: string;
+  question: string;
+  answer: string;
+  defaultOpen?: boolean;
+}
+
+const { id, question, answer, defaultOpen = false } = Astro.props;
+---
+
+<div class:list={['faq-item', { 'is-open': defaultOpen }]}>
+  <button
+    type="button"
+    class="faq-item__trigger"
+    aria-expanded={defaultOpen ? 'true' : 'false'}
+    aria-controls={`faq-panel-${id}`}
+    id={`faq-btn-${id}`}
+  >
+    <span class="faq-item__question">{question}</span>
+    <span class="faq-item__icon" aria-hidden="true"></span>
+  </button>
+
+  <div
+    class="faq-item__panel"
+    id={`faq-panel-${id}`}
+    role="region"
+    aria-labelledby={`faq-btn-${id}`}
+    hidden={!defaultOpen}
+  >
+    <p class="faq-item__answer">{answer}</p>
+  </div>
+</div>
+
+<style>
+  .faq-item {
+    border-bottom: 1px solid #e6e6e6;
+    transition: background-color var(--transition-fast);
+  }
+
+  .faq-item:hover {
+    background-color: var(--color-pale-green);
+  }
+
+  .faq-item__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 12px;
+    text-align: left;
+  }
+
+  .faq-item__question {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-dark);
+    line-height: 1.4;
+  }
+
+  .faq-item__icon {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .faq-item__icon::before,
+  .faq-item__icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background-color: var(--color-dark);
+    transform: translate(-50%, -50%);
+    transition: transform var(--transition-fast);
+  }
+
+  .faq-item__icon::before {
+    width: 16px;
+    height: 1.75px;
+  }
+
+  .faq-item__icon::after {
+    width: 1.75px;
+    height: 16px;
+  }
+
+  /* When open, rotate + into × matching Figma */
+  .faq-item.is-open .faq-item__icon::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .faq-item.is-open .faq-item__icon::after {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .faq-item__panel {
+    padding: 0 12px 20px;
+  }
+
+  .faq-item__answer {
+    font-size: 15px;
+    line-height: 23px;
+    color: var(--color-body-grey);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 767px) {
+    .faq-item__question {
+      font-size: 16px;
+    }
+
+    .faq-item__trigger {
+      padding: 16px 8px;
+    }
+
+    .faq-item__panel {
+      padding: 0 8px 16px;
+    }
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+import StatItem from '../cards/StatItem.astro';
+
+const rowOne = [
+  { label: '22 years', sublabel: 'of outdoor construction experience', iconType: 'calendar' as const },
+  { label: 'Our Own Crews', sublabel: 'Experienced crews and company equipment', iconType: 'crews' as const },
+  { label: 'Hands-On', sublabel: 'We manage and perform our own construction', iconType: 'handshake' as const },
+  { label: 'One Contractor', sublabel: 'For patios, hardscaping and complete backyard', iconType: 'badge' as const },
+];
+
+const rowTwo = [
+  { label: 'NJ Registered', sublabel: 'Home Improvement Contractor', iconType: 'house' as const },
+  { label: 'Locally Based', sublabel: 'Serving Monmouth, Ocean and Middlesex', iconType: 'pin' as const },
+  { label: 'On-Site Estimates', sublabel: 'We visit your property and discuss your project', iconType: 'estimate' as const },
+];
+---
+
+<section class="section why-choose-us">
+  <div class="container">
+    <div class="why-choose-us__header">
+      <div class="why-choose-us__eyebrow-group">
+        <span class="why-choose-us__eyebrow">Why Choose Us</span>
+        <span class="why-choose-us__eyebrow-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="why-choose-us__heading">Experience You Can Count On</h2>
+    </div>
+
+    <div class="why-choose-us__row why-choose-us__row--four">
+      {rowOne.map((item, idx) => (
+        <StatItem
+          label={item.label}
+          sublabel={item.sublabel}
+          iconType={item.iconType}
+          divider={idx < rowOne.length - 1}
+        />
+      ))}
+    </div>
+
+    <div class="why-choose-us__row why-choose-us__row--three">
+      {rowTwo.map((item, idx) => (
+        <StatItem
+          label={item.label}
+          sublabel={item.sublabel}
+          iconType={item.iconType}
+          divider={idx < rowTwo.length - 1}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-choose-us {
+    background-color: var(--color-white);
+  }
+
+  .why-choose-us__header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .why-choose-us__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .why-choose-us__eyebrow {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 29px;
+    color: var(--color-dark);
+  }
+
+  .why-choose-us__eyebrow-line {
+    display: block;
+    width: 140px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .why-choose-us__heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.625rem);
+    line-height: 47px;
+    color: var(--color-dark);
+  }
+
+  .why-choose-us__row {
+    display: grid;
+    gap: 16px;
+  }
+
+  .why-choose-us__row--four {
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 24px;
+  }
+
+  .why-choose-us__row--three {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 1023px) {
+    .why-choose-us__row--four,
+    .why-choose-us__row--three {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .why-choose-us__row--four,
+    .why-choose-us__row--three {
+      grid-template-columns: 1fr;
+      margin-bottom: 0;
+    }
+  }
+</style>

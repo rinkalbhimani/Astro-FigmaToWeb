@@ -1,0 +1,133 @@
+---
+import Button from '../ui/Button.astro';
+import WorkCard from '../cards/WorkCard.astro';
+import work1Img from '../../assets/services/service-outdoor-living.jpg';
+import work2Img from '../../assets/services/service-inground-pools.jpg';
+import work3Img from '../../assets/services/service-landscape-design.jpg';
+import work4Img from '../../assets/services/service-paver-installation.jpg';
+import work5Img from '../../assets/services/service-hardscaping.jpg';
+
+const works = [
+  { title: 'Recognized for Quality and Service', eyebrow: 'Credentials', image: work1Img },
+  { title: 'Recognized for Quality and Service', eyebrow: 'Credentials', image: work2Img },
+  { title: 'Recognized for Quality and Service', eyebrow: 'Credentials', image: work3Img },
+  { title: 'Recognized for Quality and Service', eyebrow: 'Credentials', image: work4Img },
+  { title: 'Recognized for Quality and Service', eyebrow: 'Credentials', image: work5Img },
+];
+---
+
+<section id="portfolio" class="section portfolio">
+  <div class="container portfolio__header">
+    <div class="portfolio__header-left">
+      <div class="portfolio__eyebrow-group">
+        <span class="portfolio__eyebrow">Our Portfolio</span>
+        <span class="portfolio__eyebrow-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="portfolio__heading">Our Work</h2>
+    </div>
+    <div class="portfolio__cta">
+      <Button href="#contact" variant="primary" size="md">View Our Work</Button>
+    </div>
+  </div>
+
+  <div class="portfolio__track" role="region" aria-label="Portfolio showcase">
+    {works.map(work => (
+      <WorkCard title={work.title} eyebrow={work.eyebrow} image={work.image} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .portfolio {
+    background-color: var(--color-white);
+    overflow: hidden;
+  }
+
+  .portfolio__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .portfolio__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .portfolio__eyebrow {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--color-dark);
+  }
+
+  .portfolio__eyebrow-line {
+    display: block;
+    width: 94px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .portfolio__heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.625rem);
+    line-height: 47px;
+    color: var(--color-dark);
+  }
+
+  .portfolio__track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-left: var(--side-padding);
+    padding-right: var(--side-padding);
+    padding-bottom: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) var(--color-cream);
+  }
+
+  @media (max-width: 1439px) {
+    .portfolio__track {
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  @media (max-width: 1279px) {
+    .portfolio__track {
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .portfolio__track {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .portfolio__header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .portfolio__track {
+      padding-left: 20px;
+      padding-right: 20px;
+      gap: 16px;
+    }
+  }
+</style>

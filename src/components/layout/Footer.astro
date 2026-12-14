@@ -1,0 +1,248 @@
+---
+import { Image } from 'astro:assets';
+import logoDark from '../../assets/logo/logo-dark.png';
+
+const services = [
+  'Hardscaping',
+  'Landscaping',
+  'Pool Renovations',
+  'Paver Patios & Driveways',
+  'Drainage',
+  'Outdoor Living',
+];
+
+const companyLinks = [
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Service Areas', href: '/#service-areas' },
+  { label: 'About', href: '/#about' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/#contact' },
+  { label: 'FAQ', href: '/#faq' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container footer__upper">
+    <!-- Brand Column -->
+    <div class="footer__col footer__col--brand">
+      <a href="/" class="footer__logo" aria-label="Paver Pros — Home">
+        <span class="footer__logo-wrap">
+          <Image
+            src={logoDark}
+            alt="Paver Pros — Hardscape, Landscape & Pool Design/Build"
+            class="footer__logo-img"
+            widths={[210, 420]}
+            sizes="210px"
+          />
+        </span>
+      </a>
+      <p class="footer__tagline">
+        Paver patios, pavers, hardscaping, landscaping, drainage, pool renovations &amp; outdoor
+        living — one contractor, start to finish.
+      </p>
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Services Column -->
+    <div class="footer__col">
+      <h4 class="footer__heading">Services</h4>
+      <ul>
+        {services.map(s => (
+          <li><a href="#services">{s}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Company Column -->
+    <div class="footer__col">
+      <h4 class="footer__heading">Company</h4>
+      <ul>
+        {companyLinks.map(link => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Info Column -->
+    <div class="footer__col">
+      <h4 class="footer__heading">Info</h4>
+      <ul class="footer__info-list">
+        <li>
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.62 7.79C7.06 8.68 7.65 9.5 8.38 10.23C9.11 10.96 9.93 11.55 10.82 11.99L11.75 11.07C11.86 10.96 12.02 10.92 12.16 10.96C12.63 11.11 13.14 11.19 13.67 11.19C13.9 11.19 14.08 11.37 14.08 11.6V13.67C14.08 13.9 13.9 14.08 13.67 14.08C7.63 14.08 2.75 9.2 2.75 3.17C2.75 2.94 2.93 2.75 3.17 2.75H5.25C5.48 2.75 5.67 2.94 5.67 3.17C5.67 3.69 5.74 4.2 5.89 4.68C5.94 4.82 5.9 4.97 5.78 5.09L4.87 6.01" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a href="tel:7328661661">732-866-1661</a>
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M2 6l7 5 7-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a href="mailto:sales@brickpaverpros.com">sales@brickpaverpros.com</a>
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 1.5C6.1 1.5 3.75 3.85 3.75 6.75C3.75 10.69 9 16.5 9 16.5S14.25 10.69 14.25 6.75C14.25 3.85 11.9 1.5 9 1.5Z" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="6.75" r="2.25" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span>Paver Patio NJ<br />953 Rt. 33, 1st Floor, Unit 3<br />Freehold, NJ 07728</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Footer Bar -->
+  <div class="footer__bar">
+    <div class="container footer__bar-inner">
+      <p>&copy; 2026 paver patio nj. all rights reserved.</p>
+      <div class="footer__legal">
+        <a href="/privacy-policy">Privacy Policy</a>
+        <span>|</span>
+        <a href="/terms">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-dark);
+    color: var(--color-body-grey);
+  }
+
+  .footer__upper {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 48px;
+    padding-top: 72px;
+    padding-bottom: 56px;
+  }
+
+  .footer__logo {
+    display: inline-block;
+  }
+
+  .footer__logo-wrap {
+    display: inline-flex;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.94);
+  }
+
+  .footer__logo-img {
+    width: 190px;
+    height: auto;
+    display: block;
+  }
+
+  .footer__tagline {
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 18px;
+    margin-bottom: 22px;
+    max-width: 300px;
+  }
+
+  .footer__social {
+    display: flex;
+    gap: 14px;
+  }
+
+  .footer__social a {
+    color: var(--color-white);
+    opacity: 0.7;
+    transition: opacity var(--transition-fast);
+  }
+
+  .footer__social a:hover {
+    opacity: 1;
+  }
+
+  .footer__heading {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-white);
+    margin-bottom: 18px;
+  }
+
+  .footer__col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer__col a {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color var(--transition-fast);
+  }
+
+  .footer__col a:hover {
+    color: var(--color-white);
+  }
+
+  .footer__info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .footer__info-list svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--color-white);
+  }
+
+  /* Footer Bar */
+  .footer__bar {
+    background-color: var(--color-charcoal);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px 0;
+  }
+
+  .footer__bar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .footer__bar-inner p {
+    margin-bottom: 0;
+  }
+
+  .footer__legal {
+    display: flex;
+    gap: 8px;
+  }
+
+  .footer__legal a:hover {
+    color: var(--color-white);
+  }
+
+  @media (max-width: 1023px) {
+    .footer__upper {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .footer__upper {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-top: 56px;
+      padding-bottom: 40px;
+    }
+
+    .footer__bar-inner {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+  }
+</style>

@@ -1,0 +1,170 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  imageLabel?: string;
+  variant?: 'photo' | 'light' | 'green';
+  href?: string;
+}
+
+const {
+  title,
+  description,
+  image,
+  imageLabel = title,
+  variant = 'photo',
+  href = '#contact',
+} = Astro.props;
+---
+
+<article class:list={['service-card', `service-card--${variant}`]}>
+  <a href={href} class="service-card__link">
+    {variant === 'photo' && (
+      <>
+        {image ? (
+          <Image
+            src={image}
+            alt={imageLabel}
+            class="service-card__bg-img"
+            widths={[460, 920]}
+            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+          />
+        ) : (
+          <div class="service-card__bg" role="img" aria-label={imageLabel}></div>
+        )}
+        <div class="service-card__overlay" aria-hidden="true"></div>
+      </>
+    )}
+
+    <div class="service-card__top">
+      <div class="service-card__badge" aria-hidden="true">
+        {variant === 'photo' ? (
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        ) : (
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        )}
+      </div>
+    </div>
+
+    <div class="service-card__content">
+      <h3 class="service-card__title">{title}</h3>
+      <p class="service-card__desc">{description}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .service-card {
+    position: relative;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    min-height: 329px;
+    background-color: var(--color-dark);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px) scale(1.015);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+  }
+
+  .service-card--light {
+    background-color: var(--color-pale-green);
+  }
+
+  .service-card--green {
+    background-color: var(--color-primary);
+  }
+
+  .service-card__link {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    padding: 20px 24px 24px;
+    position: relative;
+    gap: 24px;
+  }
+
+  .service-card__bg,
+  .service-card__bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .service-card__bg {
+    background: linear-gradient(145deg, #334039 0%, #1e2421 100%);
+  }
+
+  .service-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.1) 0%,
+      rgba(0, 0, 0, 0.65) 55%,
+      rgba(0, 0, 0, 0.92) 100%
+    );
+  }
+
+  .service-card__top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .service-card__badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-card--green .service-card__badge {
+    background-color: var(--color-white);
+    color: var(--color-dark);
+  }
+
+  .service-card__content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .service-card__title {
+    font-family: var(--font-body);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--color-white);
+    margin-bottom: 12px;
+  }
+
+  .service-card__desc {
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--color-white);
+    margin-bottom: 0;
+  }
+
+  .service-card--light .service-card__title,
+  .service-card--light .service-card__desc {
+    color: var(--color-dark);
+  }
+</style>

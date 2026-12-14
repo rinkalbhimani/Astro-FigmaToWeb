@@ -1,0 +1,237 @@
+/* ==========================================================================
+   GLOBAL STYLES — Paver Patio NJ
+   Based on DESIGN_SYSTEM.md from Figma file pnaLcvlRKNGqL7xFQzzNXQ
+   ========================================================================== */
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100,300..700;1,100,300..700&family=DM+Serif+Display&family=Playfair+Display:wght@600;700&family=Platypi:wght@400&family=Inter:wght@400&display=swap');
+
+/* --- CSS Custom Properties (Design Tokens) --- */
+:root {
+  /* Colors — from Figma design variables */
+  --color-primary: #006f3b;
+  --color-primary-hover: #005a30;
+  --color-dark: #231f20;
+  --color-white: #ffffff;
+  --color-gold: #c19966;
+  --color-tan-mid: #b99f80;
+  --color-tan-deep: #99724b;
+  --color-cream: #ede7da;
+  --color-pale-green: #f2f8f5;
+  --color-body-grey: #6e6e6e;
+  --color-charcoal: #1a1d21;
+
+  /* Typography */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-secondary: 'Playfair Display', Georgia, serif;
+  --font-body: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-stat: 'Platypi', Georgia, serif;
+
+  /* Spacing */
+  --section-padding: 100px;
+  --section-padding-lg: 120px;
+  --content-max: 1440px;
+  --side-padding: 144px;
+  --card-gap: 24px;
+
+  /* Border Radius */
+  --radius-btn: 6px;
+  --radius-card: 20px;
+  --radius-input: 6px;
+  --radius-metric: 12px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.08);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-body-grey);
+  background-color: var(--color-white);
+  overflow-x: hidden;
+}
+
+/* Archivo variable font width axis */
+body,
+button,
+input,
+select,
+textarea {
+  font-variation-settings: "wdth" 100;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-dark);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 5rem); /* 40–80px */
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.5vw, 3.5rem); /* 32–56px */
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem); /* 20–28px */
+  line-height: 1.2;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Container --- */
+.container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding-left: var(--side-padding);
+  padding-right: var(--side-padding);
+}
+
+/* --- Section --- */
+.section {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+.section--dark {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+.section--dark h2,
+.section--dark h3 {
+  color: var(--color-white);
+}
+
+.section--green {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.section--green h2,
+.section--green h3 {
+  color: var(--color-white);
+}
+
+.section--pale-green {
+  background-color: var(--color-pale-green);
+}
+
+/* --- Focus States (Accessibility) --- */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* --- Skip to Content (Accessibility) --- */
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 1000;
+  padding: 8px 16px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-btn);
+  transition: top var(--transition-fast);
+}
+
+.skip-to-content:focus {
+  top: 8px;
+}
+
+/* --- Responsive Side Padding --- */
+@media (max-width: 1439px) {
+  .container {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --section-padding: 80px;
+  }
+  .container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --section-padding: 60px;
+  }
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

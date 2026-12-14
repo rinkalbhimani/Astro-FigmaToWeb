@@ -1,0 +1,302 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import aboutTeamImg from '../../assets/content/about-team.jpg';
+
+const stats = [
+  { value: 'In House', label: 'Crews & Equipment' },
+  { value: 'Zero', label: 'Subcontractors' },
+  { value: 'Licensed', label: 'NJ HIC #13VH02598900' },
+];
+---
+
+<section id="about" class="section about-us">
+  <div class="container about-us__grid">
+    <!-- Left Content -->
+    <div class="about-us__content">
+      <div class="about-us__eyebrow-group">
+        <span class="about-us__eyebrow">About Us</span>
+        <span class="about-us__eyebrow-line" aria-hidden="true"></span>
+      </div>
+
+      <h2 class="about-us__heading">New Jersey Outdoor Projects Built by One Contractor</h2>
+
+      <div class="about-us__body">
+        <p>
+          For over 22 years, we've been helping New Jersey homeowners improve their properties with
+          quality craftsmanship and professional outdoor construction.
+        </p>
+        <p>
+          At Paver Patio NJ, we specialize in paver patios, walkways, retaining walls, driveways,
+          drainage systems, outdoor lighting, swimming pools, and complete backyard renovations.
+        </p>
+        <p>
+          What makes us different is that we have our own experienced crews and equipment. We don't
+          just sell projects and hand them off to other contractors. We're involved in the
+          construction from start to finish, giving us better control over quality, scheduling, and
+          the finished product.
+        </p>
+        <p>
+          Led by owner Tom Lobrow, our company has built a reputation for quality work, attention to
+          detail, and doing the job right. From a simple patio to a complete backyard transformation,
+          we make the process easier by handling everything under one roof.
+        </p>
+        <p>
+          Based in Freehold, NJ, we proudly serve homeowners throughout Monmouth, Ocean, Middlesex,
+          and surrounding counties.
+        </p>
+        <p>
+          Thinking about your next outdoor project? Give us a call to schedule a property visit and
+          get an estimate.
+        </p>
+      </div>
+
+      <div class="about-us__stats">
+        {stats.map((stat, index) => (
+          <div class:list={['about-stat', { 'about-stat--bordered': index < stats.length - 1 }]}>
+            <span class="about-stat__value">{stat.value}</span>
+            <span class="about-stat__label">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="about-us__cta">
+        <Button href="tel:7328661661" variant="primary" size="md">732-866-1661</Button>
+      </div>
+    </div>
+
+    <!-- Right Image -->
+    <div class="about-us__media">
+      <Image
+        src={aboutTeamImg}
+        alt="Paver Patio NJ custom backyard pool and patio craftsmanship"
+        class="about-us__image"
+        widths={[480, 705]}
+        sizes="(max-width: 767px) 100vw, 50vw"
+      />
+      <div class="about-us__badge" aria-label="22 Years of Building Outdoor Spaces in New Jersey">
+        <svg class="about-us__badge-ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <path id="badgeCirclePath" d="M 100, 100 m -74, 0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+          </defs>
+          <text fill="#231f20" font-size="14" font-family="Archivo, sans-serif" letter-spacing="1.4">
+            <textPath href="#badgeCirclePath" startOffset="0%">
+              of Building Outdoor Spaces in New Jersey -
+            </textPath>
+          </text>
+        </svg>
+        <div class="about-us__badge-circle">
+          <span class="about-us__badge-num">22</span>
+          <span class="about-us__badge-text">Years</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-us {
+    background-color: var(--color-white);
+  }
+
+  .about-us__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 710fr) minmax(0, 705fr);
+    gap: 28px;
+    align-items: center;
+  }
+
+  .about-us__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .about-us__eyebrow {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 29px;
+    color: var(--color-dark);
+  }
+
+  .about-us__eyebrow-line {
+    display: block;
+    width: 81px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .about-us__heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.625rem);
+    line-height: 47px;
+    color: var(--color-dark);
+    margin-bottom: 28px;
+  }
+
+  .about-us__body {
+    font-size: 18px;
+    line-height: 29px;
+    color: var(--color-body-grey);
+    margin-bottom: 36px;
+  }
+
+  .about-us__body p {
+    margin-bottom: 22px;
+  }
+
+  .about-us__body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-us__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 36px;
+    align-items: center;
+  }
+
+  .about-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-right: 16px;
+  }
+
+  .about-stat--bordered {
+    border-right: 1px solid #d9d9d9;
+  }
+
+  .about-stat__value {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.5vw, 2.625rem);
+    line-height: 1.15;
+    color: #000000;
+  }
+
+  .about-stat__label {
+    font-size: 18px;
+    color: #000000;
+    line-height: 22px;
+  }
+
+  .about-us__media {
+    position: relative;
+  }
+
+  .about-us__image {
+    width: 100%;
+    aspect-ratio: 705 / 972;
+    max-height: 972px;
+    border-radius: var(--radius-card);
+    object-fit: cover;
+  }
+
+  .about-us__badge {
+    position: absolute;
+    bottom: 135px;
+    left: -95px;
+    width: 198px;
+    height: 198px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .about-us__badge-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .about-us__badge-circle {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+
+  .about-us__badge-num {
+    font-family: var(--font-secondary);
+    font-size: 54px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--color-white);
+  }
+
+  .about-us__badge-text {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 1023px) {
+    .about-us__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .about-us__badge {
+      left: 16px;
+      bottom: 16px;
+      width: 150px;
+      height: 150px;
+    }
+
+    .about-us__badge-circle {
+      width: 92px;
+      height: 92px;
+    }
+
+    .about-us__badge-num {
+      font-size: 38px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .about-us__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-us__media {
+      order: -1;
+    }
+
+    .about-us__image {
+      aspect-ratio: 4 / 3;
+      height: auto;
+    }
+
+    .about-us__stats {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .about-stat--bordered {
+      border-right: none;
+      border-bottom: 1px solid #d9d9d9;
+      padding-bottom: 16px;
+      padding-right: 0;
+    }
+  }
+</style>

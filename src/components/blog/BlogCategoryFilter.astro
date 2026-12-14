@@ -1,0 +1,77 @@
+---
+import type { BlogCategory } from '../../lib/sanity/queries/blog';
+
+export interface Props {
+  categories: BlogCategory[];
+}
+
+const { categories } = Astro.props;
+---
+
+{categories.length > 0 && (
+  <div class="blog-filter" role="group" aria-label="Filter articles by category">
+    <button
+      type="button"
+      class="blog-filter__btn is-active"
+      data-category-filter="all"
+      aria-pressed="true"
+    >
+      All
+    </button>
+    {categories.map(cat => (
+      <button
+        type="button"
+        class="blog-filter__btn"
+        data-category-filter={cat.slug}
+        aria-pressed="false"
+      >
+        {cat.title}
+      </button>
+    ))}
+  </div>
+)}
+
+<style>
+  .blog-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .blog-filter__btn {
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid #dcdcdc;
+    background-color: var(--color-white);
+    color: var(--color-dark);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .blog-filter__btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .blog-filter__btn.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  @media (max-width: 767px) {
+    .blog-filter {
+      justify-content: flex-start;
+      margin-bottom: 28px;
+    }
+
+    .blog-filter__btn {
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+  }
+</style>

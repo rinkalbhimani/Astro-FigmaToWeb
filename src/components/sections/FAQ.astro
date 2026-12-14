@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import FAQItem from '../cards/FAQItem.astro';
+import faqDrivewayImg from '../../assets/services/service-paver-installation.jpg';
+
+const faqs = [
+  {
+    id: '1',
+    question: 'Are you capable of building both the pool and the patio?',
+    answer: 'Yes. Paver Patio NJ offers complete pool renovation services, including gunite pool renovation, full liner pool renovation, pool coping, plaster, tile, and pool patio replacement. We also maintain exterior hardscapes, drainage, and outdoor living enhancements.',
+    defaultOpen: true,
+  },
+  {
+    id: '2',
+    question: 'Can I hire you for only one service?',
+    answer: 'Yes. Whether you need a standalone paver patio, retaining wall, drainage correction, or complete multi-phase backyard renovation, we tailor our scope to your exact project.',
+  },
+  {
+    id: '3',
+    question: 'Which New Jersey areas do you serve?',
+    answer: 'We serve Monmouth, Ocean, and Middlesex Counties for hardscaping, landscaping, and outdoor living projects, and all 21 New Jersey counties for pool renovations.',
+  },
+  {
+    id: '4',
+    question: 'Are estimates free?',
+    answer: 'Yes. We provide free, on-site property consultations where we evaluate grade, discuss materials, and prepare a clear written proposal.',
+  },
+  {
+    id: '5',
+    question: 'When should I start planning my project?',
+    answer: 'We recommend reaching out 4 to 8 weeks ahead of your target season so we can complete design planning, material selection, and permit coordination smoothly.',
+  },
+];
+---
+
+<section id="faq" class="section faq">
+  <div class="container">
+    <div class="faq__header">
+      <div class="faq__eyebrow-group">
+        <span class="faq__eyebrow">FAQ'S</span>
+        <span class="faq__eyebrow-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="faq__heading">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq__grid">
+      <div class="faq__list">
+        {faqs.map(faq => (
+          <FAQItem
+            id={faq.id}
+            question={faq.question}
+            answer={faq.answer}
+            defaultOpen={faq.defaultOpen}
+          />
+        ))}
+      </div>
+
+      <div class="faq__media">
+        <Image
+          src={faqDrivewayImg}
+          alt="Custom circular paver driveway and landscaping"
+          class="faq__img"
+          widths={[480, 720]}
+          sizes="(max-width: 1023px) 100vw, 42vw"
+        />
+      </div>
+    </div>
+
+    <div class="faq__cta">
+      <Button href="#contact" variant="primary" size="md">Ask Us Anything</Button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const triggers = document.querySelectorAll<HTMLButtonElement>('.faq-item__trigger');
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      const panelId = trigger.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (!item || !panel) return;
+
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      item.classList.toggle('is-open', !isOpen);
+      panel.hidden = isOpen;
+    });
+  });
+</script>
+
+<style>
+  .faq {
+    background-color: var(--color-white);
+  }
+
+  .faq__header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .faq__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .faq__eyebrow {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--color-dark);
+  }
+
+  .faq__eyebrow-line {
+    display: block;
+    width: 68px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .faq__heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.625rem);
+    line-height: 47px;
+    color: var(--color-dark);
+  }
+
+  .faq__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: stretch;
+  }
+
+  .faq__list {
+    border-top: 1px solid #e6e6e6;
+  }
+
+  .faq__media {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    min-height: 380px;
+  }
+
+  .faq__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .faq__cta {
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  @media (max-width: 1023px) {
+    .faq__grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .faq__media {
+      max-height: 360px;
+    }
+  }
+</style>

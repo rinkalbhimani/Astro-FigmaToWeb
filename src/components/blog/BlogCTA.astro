@@ -1,0 +1,90 @@
+---
+import Button from '../ui/Button.astro';
+
+export interface Props {
+  heading?: string;
+  description?: string;
+  buttonText?: string;
+  href?: string;
+}
+
+const {
+  heading = 'Ready to Transform Your Outdoor Space?',
+  description = "Let's bring your outdoor living vision to life with professional paver patio and landscaping solutions.",
+  buttonText = 'Get a Free Estimate',
+  href = '/#contact',
+} = Astro.props;
+---
+
+<section class="section blog-cta-section">
+  <div class="container">
+    <div class="blog-cta-box">
+      <div class="blog-cta-box__copy">
+        <h2 class="blog-cta-box__heading">{heading}</h2>
+        {description && <p class="blog-cta-box__desc">{description}</p>}
+      </div>
+      <div class="blog-cta-box__action">
+        <Button href={href} variant="white" size="md">{buttonText}</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .blog-cta-section {
+    padding-top: 0;
+  }
+
+  .blog-cta-box {
+    background-color: var(--color-primary);
+    border-radius: var(--radius-card);
+    padding: 44px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    color: var(--color-white);
+  }
+
+  .blog-cta-box__copy {
+    max-width: 680px;
+  }
+
+  .blog-cta-box__heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+    color: var(--color-white);
+    margin-bottom: 10px;
+  }
+
+  .blog-cta-box__desc {
+    font-size: 16px;
+    line-height: 25px;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 0;
+  }
+
+  .blog-cta-box__action {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1023px) {
+    .blog-cta-box {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 36px 28px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .blog-cta-box {
+      padding: 28px 22px;
+      align-items: stretch;
+      text-align: center;
+    }
+
+    .blog-cta-box__action :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

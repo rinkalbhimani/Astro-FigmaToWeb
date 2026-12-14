@@ -1,0 +1,72 @@
+---
+export interface Props {
+  stepNumber: number;
+  title: string;
+  description: string;
+}
+
+const { stepNumber, title, description } = Astro.props;
+const formattedNumber = String(stepNumber).padStart(2, '0');
+---
+
+<article class="process-step">
+  <div class="process-step__header">
+    <h3 class="process-step__title">{title}</h3>
+    <span class="process-step__number">{formattedNumber}</span>
+  </div>
+  <div class="process-step__divider" aria-hidden="true"></div>
+  <p class="process-step__desc">{description}</p>
+</article>
+
+<style>
+  .process-step {
+    background-color: var(--color-pale-green);
+    border-radius: var(--radius-card);
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .process-step__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .process-step__title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    color: #000000;
+    line-height: 1.3;
+  }
+
+  .process-step__number {
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 1.3;
+    color: #000000;
+    flex-shrink: 0;
+  }
+
+  .process-step__divider {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.12);
+  }
+
+  .process-step__desc {
+    font-size: 16px;
+    line-height: 23px;
+    color: var(--color-dark);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 767px) {
+    .process-step {
+      padding: 22px;
+    }
+  }
+</style>

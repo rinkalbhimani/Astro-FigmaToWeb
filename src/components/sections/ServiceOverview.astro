@@ -1,0 +1,176 @@
+---
+import ServiceCard from '../cards/ServiceCard.astro';
+
+import paverInstallationImg from '../../assets/services/service-paver-installation.jpg';
+import hardscapingImg from '../../assets/services/service-hardscaping.jpg';
+import ingroundPoolsImg from '../../assets/services/service-inground-pools.jpg';
+import landscapeDesignImg from '../../assets/services/service-landscape-design.jpg';
+import poolPatiosImg from '../../assets/services/service-pool-patios.jpg';
+import outdoorLivingImg from '../../assets/services/service-outdoor-living.jpg';
+import landscapeMaintenanceImg from '../../assets/services/service-landscape-maintenance.jpg';
+
+const services = [
+  {
+    title: 'Paver Installation',
+    description: "We install custom paver patios, driveways, pool decks, walkways, entrances, steps, and landings. Whether you're replacing an existing patio or starting a new project, our team focuses on proper installation, quality materials, and a finished product built to last.",
+    image: paverInstallationImg,
+    variant: 'photo' as const,
+  },
+  {
+    title: 'Hardscaping',
+    description: 'Our hardscaping services include retaining walls, seating walls, raised patios, outdoor kitchens, fire pits, and other custom features. We help homeowners make better use of their outdoor space with practical designs and quality construction.',
+    image: hardscapingImg,
+    variant: 'photo' as const,
+  },
+  {
+    title: 'Inground Pools & Pool Renovations',
+    description: "We build and renovate inground swimming pools throughout New Jersey. Our services include gunite pool construction, pool resurfacing, tile and coping replacement, vinyl liner replacement, pool steps, and complete pool renovations. Whether you're updating an older pool or building a new one, our experienced team can handle the job.",
+    image: ingroundPoolsImg,
+    variant: 'photo' as const,
+  },
+  {
+    title: 'Landscape Design and Installation',
+    description: 'We design and install landscaping that complements your home and outdoor living space. Our services include planting, privacy screening, sod installation, landscape lighting, and complete landscape makeovers. From the initial design to the finishing touches, we handle it all.',
+    image: landscapeDesignImg,
+    variant: 'photo' as const,
+  },
+  {
+    title: 'Drainage & Grading',
+    description: 'Proper drainage is essential to protecting your home and property. We provide grading and drainage solutions to help prevent standing water, erosion, and water buildup around patios, driveways, pools, and landscaped areas. Our team evaluates each property to determine the best solution.',
+    image: landscapeMaintenanceImg,
+    variant: 'photo' as const,
+  },
+  {
+    title: 'Pool Patios & Decks',
+    description: "We install and renovate pool patios using concrete, pavers, and natural stone. Whether you're replacing an old concrete deck or upgrading to a beautiful new paver patio, our team handles everything from demolition and removal to the finished installation.",
+    image: poolPatiosImg,
+    variant: 'photo' as const,
+  },
+  {
+    title: 'Outdoor Living',
+    description: "Make the most of your backyard with custom outdoor kitchens, fire pits, fireplaces, seating areas, and complete outdoor living spaces. We bring together patios, landscaping, lighting, and other features to create a backyard that's both functional and enjoyable.",
+    image: outdoorLivingImg,
+    variant: 'photo' as const,
+  },
+  {
+    title: 'Commercial Landscaping',
+    description: 'We provide commercial landscaping services for businesses and commercial properties throughout New Jersey. From new landscape installations to property improvements, our team delivers professional workmanship and dependable service.',
+    variant: 'light' as const,            
+  },
+  {
+    title: 'Landscape Maintenance',
+    description: 'Keep your property looking its best with professional landscape maintenance. Our services help maintain the appearance and health of your lawn, plants, and landscaped areas throughout the growing season.',
+    variant: 'green' as const,
+  },
+];
+---
+
+<section id="services" class="section service-overview">
+  <div class="container">
+    <div class="service-overview__header">
+      <div class="service-overview__header-left">
+        <div class="service-overview__eyebrow-group">
+          <span class="service-overview__eyebrow">Service Overview</span>
+          <span class="service-overview__eyebrow-line" aria-hidden="true"></span>
+        </div>
+        <h2 class="service-overview__heading">Everything You Need for Your Outdoor Project</h2>
+      </div>
+      <p class="service-overview__intro">
+        From paver patios and driveways to retaining walls, outdoor kitchens, and swimming pools,
+        Paver Patio NJ handles all aspects of outdoor construction. With our own experienced crews
+        and equipment, we can manage your entire project from start to finish.
+      </p>
+    </div>
+
+    <div class="service-overview__grid">
+      {services.map(service => (
+        <ServiceCard
+          title={service.title}
+          description={service.description}
+          image={service.image}
+          variant={service.variant}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .service-overview {
+    background-color: var(--color-white);
+  }
+
+  .service-overview__header {
+    display: grid;
+    grid-template-columns: minmax(0, 582fr) minmax(0, 704fr);
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+
+  .service-overview__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .service-overview__eyebrow {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 29px;
+    color: var(--color-dark);
+  }
+
+  .service-overview__eyebrow-line {
+    display: block;
+    width: 156px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .service-overview__heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.625rem);
+    line-height: 47px;
+    color: var(--color-dark);
+  }
+
+  .service-overview__intro {
+    font-size: 18px;
+    line-height: 29px;
+    color: var(--color-body-grey);
+    margin-bottom: 0;
+  }
+
+  .service-overview__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  @media (max-width: 1023px) {
+    .service-overview__header {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .service-overview__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .service-overview__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

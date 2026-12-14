@@ -1,0 +1,98 @@
+---
+import ServiceAreaCard from '../cards/ServiceAreaCard.astro';
+
+const areas = [
+  {
+    title: 'Three-County Focus',
+    subtitle: 'Hardscaping & Landscaping',
+    description: 'Paver patios, driveways, walls, outdoor kitchens, drainage, planting and lighting — built by our own local crews.',
+    tags: ['Monmouth County', 'Ocean County', 'Middlesex County'],
+    mapVariant: 'three-county' as const,
+  },
+  {
+    title: 'Statewide New Jersey',
+    subtitle: 'Pool Renovations',
+    description: 'Complete pool renovations, gunite & full liner renovations, coping, plaster, tile and pool patio replacement — anywhere in NJ.',
+    tags: ['All 21 NJ Counties', 'Gunite & Liner Pools', 'Major Pool-Area Projects'],
+    mapVariant: 'statewide' as const,
+  },
+];
+---
+
+<section id="service-areas" class="section section--dark service-areas">
+  <div class="container">
+    <div class="service-areas__header">
+      <div class="service-areas__eyebrow-group">
+        <span class="service-areas__eyebrow">Where We Work</span>
+        <span class="service-areas__eyebrow-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="service-areas__heading">Two Services. Two Territories.<br />One Contractor.</h2>
+    </div>
+
+    <div class="service-areas__grid">
+      {areas.map(area => (
+        <ServiceAreaCard
+          title={area.title}
+          subtitle={area.subtitle}
+          description={area.description}
+          tags={area.tags}
+          mapVariant={area.mapVariant}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .service-areas__header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .service-areas__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .service-areas__eyebrow {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--color-white);
+  }
+
+  .service-areas__eyebrow-line {
+    display: block;
+    width: 112px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.7) 0,
+      rgba(255, 255, 255, 0.7) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .service-areas__heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.625rem);
+    line-height: 47px;
+    color: var(--color-white);
+  }
+
+  .service-areas__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  @media (max-width: 1023px) {
+    .service-areas__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

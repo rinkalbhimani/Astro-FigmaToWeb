@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import ProcessStep from '../cards/ProcessStep.astro';
+import processWorkerImg from '../../assets/content/process-worker.png';
+
+const leftSteps = [
+  {
+    stepNumber: 1,
+    title: 'Initial Consultation & Site Visit',
+    description: 'We visit your property, discuss your ideas, evaluate the existing conditions, and take measurements to better understand your project.',
+  },
+  {
+    stepNumber: 2,
+    title: 'Design & Planning',
+    description: 'We work with you to plan the layout, select materials, and review design options. For larger projects, we can provide 3D designs to help you visualize the finished space.',
+  },
+  {
+    stepNumber: 3,
+    title: 'Detailed Written Proposal',
+    description: 'We provide a written proposal outlining the scope of work, materials, pricing, and payment schedule so you know what to expect before construction begins.',
+  },
+];
+
+const rightSteps = [
+  {
+    stepNumber: 4,
+    title: 'Project Preparation',
+    description: 'Before starting construction, we coordinate the necessary permits, utility markouts, equipment access, and site preparation to help keep your project running smoothly.',
+  },
+  {
+    stepNumber: 5,
+    title: 'Construction & Installation',
+    description: 'Our experienced crews handle the construction process, from excavation and site preparation to paver installation, hardscaping, drainage, lighting, and landscaping. We focus on quality workmanship every step of the way.',
+  },
+  {
+    stepNumber: 6,
+    title: 'Final Walkthrough',
+    description: 'Once construction is complete, we walk through the finished project with you, review the work, and address any final details before wrapping up.',
+  },
+];
+---
+
+<section id="process" class="section section--dark our-process">
+  <div class="container">
+    <div class="our-process__header">
+      <div class="our-process__eyebrow-group">
+        <span class="our-process__eyebrow">Our Process</span>
+        <span class="our-process__eyebrow-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="our-process__heading">From the First Visit to the Final Walkthrough</h2>
+    </div>
+
+    <div class="our-process__grid">
+      <div class="our-process__col">
+        {leftSteps.map(step => (
+          <ProcessStep
+            stepNumber={step.stepNumber}
+            title={step.title}
+            description={step.description}
+          />
+        ))}
+      </div>
+
+      <div class="our-process__center-photo">
+        <Image
+          src={processWorkerImg}
+          alt="Craftsman installing landscape plantings and hardscaping"
+          class="our-process__center-img"
+          widths={[460, 720]}
+          sizes="(max-width: 1023px) 100vw, 33vw"
+        />
+      </div>
+
+      <div class="our-process__col">
+        {rightSteps.map(step => (
+          <ProcessStep
+            stepNumber={step.stepNumber}
+            title={step.title}
+            description={step.description}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .our-process__header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 56px;
+  }
+
+  .our-process__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .our-process__eyebrow {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 29px;
+    color: var(--color-white);
+  }
+
+  .our-process__eyebrow-line {
+    display: block;
+    width: 111px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.7) 0,
+      rgba(255, 255, 255, 0.7) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .our-process__heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.625rem);
+    line-height: 47px;
+    color: var(--color-white);
+  }
+
+  .our-process__grid {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .our-process__col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .our-process__col :global(.process-step) {
+    flex: 1;
+  }
+
+  .our-process__center-photo {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    min-height: 400px;
+  }
+
+  .our-process__center-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 1023px) {
+    .our-process__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .our-process__center-photo {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .our-process__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

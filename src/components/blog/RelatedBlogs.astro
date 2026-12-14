@@ -1,0 +1,71 @@
+---
+import BlogCard from '../cards/BlogCard.astro';
+import type { BlogPostSummary } from '../../lib/sanity/queries/blog';
+
+export interface Props {
+  posts: BlogPostSummary[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length > 0 && (
+  <section class="section related-blogs">
+    <div class="container">
+      <div class="related-blogs__header">
+        <span class="related-blogs__eyebrow">Keep Reading</span>
+        <h2 class="related-blogs__heading">Related Articles</h2>
+      </div>
+
+      <div class="related-blogs__grid">
+        {posts.map(post => (
+          <BlogCard post={post} />
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .related-blogs {
+    background-color: var(--color-pale-green);
+  }
+
+  .related-blogs__header {
+    margin-bottom: 36px;
+  }
+
+  .related-blogs__eyebrow {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+  }
+
+  .related-blogs__heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+    color: var(--color-dark);
+  }
+
+  .related-blogs__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  @media (max-width: 1023px) {
+    .related-blogs__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .related-blogs__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

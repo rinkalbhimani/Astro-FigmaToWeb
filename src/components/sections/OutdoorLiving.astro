@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import outdoorLivingImg from '../../assets/backgrounds/bg-outdoor-living.png';
+---
+
+<section class="section outdoor-living">
+  <div class="container outdoor-living__grid">
+    <!-- Left Image -->
+    <div class="outdoor-living__media">
+      <Image
+        src={outdoorLivingImg}
+        alt="Complete outdoor living space with pool, paver patio, and covered pavilion"
+        class="outdoor-living__img"
+        widths={[640, 864]}
+        sizes="(max-width: 767px) 100vw, 48vw"
+      />
+    </div>
+
+    <!-- Right Content -->
+    <div class="outdoor-living__content">
+      <div class="outdoor-living__eyebrow-group">
+        <span class="outdoor-living__eyebrow">COMPLETE OUTDOOR LIVING</span>
+        <span class="outdoor-living__eyebrow-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="outdoor-living__heading">Your Backyard, Your Vision. We Build It.</h2>
+      <div class="outdoor-living__text">
+        <p>
+          Whether you're looking for a new paver patio, outdoor kitchen, fire pit, pool deck, or a
+          complete backyard renovation, Paver Patio NJ can bring it all together.
+        </p>
+        <p>
+          We work with you to design an outdoor space that fits your home, your lifestyle, and
+          your budget. With our own experienced crews and equipment, we handle the construction from
+          start to finish, so you don't have to juggle multiple contractors.
+        </p>
+        <p>
+          From a simple patio upgrade to a complete backyard transformation, we're here to help
+          you make the most of your outdoor space.
+        </p>
+      </div>
+      <Button href="#contact" variant="primary" size="md">Let's Get Started</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .outdoor-living {
+    background-color: var(--color-white);
+  }
+
+  .outdoor-living__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+  }
+
+  .outdoor-living__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    aspect-ratio: 705 / 500;
+  }
+
+  .outdoor-living__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .outdoor-living__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .outdoor-living__eyebrow {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-dark);
+  }
+
+  .outdoor-living__eyebrow-line {
+    display: block;
+    width: 215px;
+    max-width: 100%;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .outdoor-living__heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 2.625rem);
+    line-height: 47px;
+    color: var(--color-dark);
+    margin-bottom: 24px;
+  }
+
+  .outdoor-living__text {
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--color-body-grey);
+    margin-bottom: 32px;
+  }
+
+  .outdoor-living__text p {
+    margin-bottom: 16px;
+  }
+
+  .outdoor-living__text p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 1023px) {
+    .outdoor-living__grid {
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .outdoor-living__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

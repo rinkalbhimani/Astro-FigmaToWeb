@@ -1,0 +1,89 @@
+---
+export interface Props {
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
+}
+
+const {
+  eyebrow = 'OUR BLOG',
+  heading = 'Ideas, Inspiration & Outdoor Living',
+  description = 'Explore expert tips, design inspiration, and helpful insights to create beautiful outdoor spaces. Discover everything you need to know about paver patios, landscaping, hardscaping, and outdoor living.',
+} = Astro.props;
+---
+
+<section class="section section--dark blog-hero">
+  <div class="container blog-hero__inner">
+    <div class="blog-hero__eyebrow-group">
+      <span class="blog-hero__eyebrow">{eyebrow}</span>
+      <span class="blog-hero__eyebrow-line" aria-hidden="true"></span>
+    </div>
+    <h1 class="blog-hero__heading">{heading}</h1>
+    <p class="blog-hero__subtext">{description}</p>
+  </div>
+</section>
+
+<style>
+  .blog-hero {
+    padding-top: 84px;
+    padding-bottom: 84px;
+  }
+
+  .blog-hero__inner {
+    max-width: 860px;
+    text-align: center;
+  }
+
+  .blog-hero__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .blog-hero__eyebrow {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .blog-hero__eyebrow-line {
+    display: block;
+    width: 96px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .blog-hero__heading {
+    color: var(--color-white);
+    margin-bottom: 18px;
+  }
+
+  .blog-hero__subtext {
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--color-cream);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 767px) {
+    .blog-hero {
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+
+    .blog-hero__subtext {
+      font-size: 16px;
+      line-height: 25px;
+    }
+  }
+</style>

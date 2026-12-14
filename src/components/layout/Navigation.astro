@@ -1,0 +1,423 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import logoDark from '../../assets/logo/logo-dark.png';
+
+const serviceDropdownLinks = [
+  { label: 'Paver Installation', href: '/#services' },
+  { label: 'Landscape Design & Installation', href: '/#services' },
+  { label: 'Outdoor Living', href: '/#services' },
+  { label: 'Hardscaping', href: '/#services' },
+  { label: 'Drainage & Grading', href: '/#services' },
+  { label: 'Inground Pools & Pool Renovations', href: '/#services' },
+  { label: 'Pool Patios & Decks', href: '/#services' },
+  { label: 'Landscape Maintenance', href: '/#services' },
+  { label: 'Commercial Landscaping', href: '/#services' },
+];
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/#services', hasDropdown: true },
+  { label: 'About Us', href: '/#about' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/#contact' },
+];
+---
+
+<header class="site-header">
+  <!-- Mini Header Bar -->
+  <div class="mini-bar">
+    <div class="container mini-bar__inner">
+      <a href="tel:7328661661" class="mini-bar__phone">
+        <svg width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M6.62 7.79C7.06 8.68 7.65 9.5 8.38 10.23C9.11 10.96 9.93 11.55 10.82 11.99L11.75 11.07C11.86 10.96 12.02 10.92 12.16 10.96C12.63 11.11 13.14 11.19 13.67 11.19C13.9 11.19 14.08 11.37 14.08 11.6V13.67C14.08 13.9 13.9 14.08 13.67 14.08C7.63 14.08 2.75 9.2 2.75 3.17C2.75 2.94 2.93 2.75 3.17 2.75H5.25C5.48 2.75 5.67 2.94 5.67 3.17C5.67 3.69 5.74 4.2 5.89 4.68C5.94 4.82 5.9 4.97 5.78 5.09L4.87 6.01" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>732-866-1661</span>
+      </a>
+      <span class="mini-bar__location">Serving Monmouth, Ocean, and Middlesex Counties</span>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <nav class="main-nav" aria-label="Main navigation">
+    <div class="container main-nav__inner">
+      <!-- Logo -->
+      <a href="/" class="main-nav__logo" aria-label="Paver Pros — Home">
+        <Image
+          src={logoDark}
+          alt="Paver Pros — Hardscape, Landscape & Pool Design/Build"
+          class="main-nav__logo-img"
+          widths={[234, 468]}
+          sizes="234px"
+          loading="eager"
+        />
+      </a>
+
+      <!-- Right Group: Nav Links + CTA -->
+      <div class="main-nav__right">
+        <ul class="main-nav__links" id="nav-links">
+          {navLinks.map(link => (
+            <li class:list={['main-nav__item', { 'has-dropdown': link.hasDropdown }]}>
+              {link.hasDropdown ? (
+                <>
+                  <button
+                    type="button"
+                    class="main-nav__dropdown-trigger"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                  >
+                    <span>{link.label}</span>
+                    <svg class="main-nav__chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <ul class="main-nav__dropdown" role="menu">
+                    {serviceDropdownLinks.map(item => (
+                      <li role="none">
+                        <a href={item.href} role="menuitem">{item.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <a href={link.href}>{link.label}</a>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <div class="main-nav__actions">
+          <Button href="#contact" variant="primary" size="md">Get An Estimate</Button>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button class="main-nav__hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <button class="mobile-menu__close" aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <ul class="mobile-menu__links">
+        {navLinks.map(link => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+      <Button href="#contact" variant="primary" size="lg" class="mobile-menu__cta">Get An Estimate</Button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const hamburger = document.querySelector('.main-nav__hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeBtn = document.querySelector('.mobile-menu__close');
+  const mobileLinks = document.querySelectorAll('.mobile-menu__links a');
+  const dropdownItem = document.querySelector('.main-nav__item.has-dropdown');
+  const dropdownTrigger = document.querySelector('.main-nav__dropdown-trigger');
+
+  function openMenu() {
+    mobileMenu?.classList.add('is-open');
+    mobileMenu?.setAttribute('aria-hidden', 'false');
+    hamburger?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    mobileMenu?.classList.remove('is-open');
+    mobileMenu?.setAttribute('aria-hidden', 'true');
+    hamburger?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  hamburger?.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', closeMenu);
+  mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+  dropdownTrigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = dropdownItem?.classList.toggle('is-open');
+    dropdownTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (dropdownItem && !dropdownItem.contains(e.target as Node)) {
+      dropdownItem.classList.remove('is-open');
+      dropdownTrigger?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
+
+<style>
+  /* Mini Bar */
+  .mini-bar {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: 13px;
+    font-weight: 400;
+    height: 38px;
+    display: flex;
+    align-items: center;
+  }
+
+  .mini-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .mini-bar__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-white);
+  }
+
+  .mini-bar__location {
+    color: var(--color-white);
+    opacity: 0.95;
+  }
+
+  /* Main Nav */
+  .main-nav {
+    background-color: var(--color-white);
+    height: 100px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .main-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: 24px;
+  }
+
+  /* Logo */
+  .main-nav__logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .main-nav__logo-img {
+    width: 234px;
+    height: auto;
+    display: block;
+  }
+
+  /* Right Group */
+  .main-nav__right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  /* Nav Links */
+  .main-nav__links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .main-nav__item {
+    position: relative;
+  }
+
+  .main-nav__links a,
+  .main-nav__dropdown-trigger {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--color-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+  }
+
+  .main-nav__links a:hover,
+  .main-nav__dropdown-trigger:hover {
+    color: var(--color-gold);
+  }
+
+  .main-nav__chevron {
+    transition: transform var(--transition-fast);
+  }
+
+  .main-nav__item.has-dropdown:hover .main-nav__chevron,
+  .main-nav__item.has-dropdown.is-open .main-nav__chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown Menu */
+  .main-nav__dropdown {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+    min-width: 270px;
+    background-color: var(--color-white);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+    z-index: 150;
+  }
+
+  .main-nav__item.has-dropdown:hover .main-nav__dropdown,
+  .main-nav__item.has-dropdown.is-open .main-nav__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .main-nav__dropdown a {
+    display: block;
+    padding: 9px 18px;
+    font-size: 14px;
+    color: var(--color-dark);
+  }
+
+  .main-nav__dropdown a:hover {
+    background-color: var(--color-pale-green);
+    color: var(--color-primary);
+  }
+
+  /* Actions */
+  .main-nav__actions {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Hamburger (hidden on desktop) */
+  .main-nav__hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+  }
+
+  .main-nav__hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-dark);
+    border-radius: 2px;
+    transition: transform var(--transition-fast);
+  }
+
+  /* Mobile Menu */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    background-color: var(--color-dark);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-base), visibility var(--transition-base);
+  }
+
+  .mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-menu__inner {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .mobile-menu__close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    color: var(--color-white);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-menu__links {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .mobile-menu__links a {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--color-white);
+    transition: color var(--transition-fast);
+  }
+
+  .mobile-menu__links a:hover {
+    color: var(--color-gold);
+  }
+
+  /* Responsive */
+  @media (max-width: 1199px) {
+    .main-nav__links {
+      gap: 20px;
+    }
+
+    .main-nav__right {
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .main-nav__right {
+      display: none;
+    }
+
+    .main-nav__hamburger {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .mini-bar {
+      font-size: 11px;
+      height: auto;
+      padding: 6px 0;
+    }
+
+    .mini-bar__location {
+      display: none;
+    }
+
+    .main-nav {
+      height: 72px;
+    }
+
+    .main-nav__logo-img {
+      width: 180px;
+    }
+  }
+</style>

@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import financingBgImg from '../../assets/backgrounds/bg-financing.png';
+---
+
+<section class="section financing" aria-label="Flexible financing options">
+  <div class="container">
+    <div class="financing__box">
+      <Image
+        src={financingBgImg}
+        alt="Modern outdoor living patio and pool background"
+        class="financing__bg"
+        widths={[768, 1280, 1440]}
+        sizes="(max-width: 1440px) 100vw, 1440px"
+      />
+      <div class="financing__overlay" aria-hidden="true"></div>
+
+      <div class="financing__card">
+        <div class="financing__eyebrow-group">
+          <span class="financing__eyebrow">Financing</span>
+          <span class="financing__eyebrow-line" aria-hidden="true"></span>
+        </div>
+        <h2 class="financing__heading">Flexible Financing Options</h2>
+        <p class="financing__desc">
+          Planning a landscaping or hardscaping project doesn't have to mean paying the full cost
+          upfront. Explore financing options to find a payment approach that fits your project and
+          budget.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .financing {
+    background-color: var(--color-white);
+    padding-top: 20px;
+  }
+
+  .financing__box {
+    position: relative;
+    min-height: 620px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 40px 28px 0;
+  }
+
+  .financing__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .financing__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.05) 100%);
+  }
+
+  .financing__card {
+    position: relative;
+    z-index: 2;
+    background-color: var(--color-white);
+    border-radius: 20px 20px 0 0;
+    padding: 36px 40px 44px;
+    max-width: 540px;
+  }
+
+  .financing__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .financing__eyebrow {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--color-dark);
+  }
+
+  .financing__eyebrow-line {
+    display: block;
+    width: 78px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .financing__heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+    line-height: 1.15;
+    color: var(--color-dark);
+    margin-bottom: 16px;
+  }
+
+  .financing__desc {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--color-body-grey);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 767px) {
+    .financing__box {
+      min-height: 460px;
+      padding: 32px 16px 0;
+      justify-content: center;
+    }
+
+    .financing__card {
+      padding: 26px 20px 30px;
+      max-width: 100%;
+    }
+  }
+</style>

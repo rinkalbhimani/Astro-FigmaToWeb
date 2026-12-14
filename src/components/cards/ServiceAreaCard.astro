@@ -1,0 +1,141 @@
+---
+export interface Props {
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+  mapVariant: 'three-county' | 'statewide';
+}
+
+const { title, subtitle, description, tags, mapVariant } = Astro.props;
+---
+
+<article class="service-area-card">
+  <div class="service-area-card__content">
+    <div class="service-area-card__eyebrow-group">
+      <span class="service-area-card__subtitle">{subtitle}</span>
+      <span class="service-area-card__eyebrow-line" aria-hidden="true"></span>
+    </div>
+    <h3 class="service-area-card__title">{title}</h3>
+    <p class="service-area-card__desc">{description}</p>
+    <div class="service-area-card__badges">
+      {tags.map(tag => (
+        <span class="service-area-card__badge">{tag}</span>
+      ))}
+    </div>
+  </div>
+
+  <div class="service-area-card__map" aria-hidden="true">
+    {mapVariant === 'three-county' ? (
+      <svg viewBox="0 0 120 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="nj-map-svg">
+        <path d="M58 10L86 24L96 54L80 76L104 102L92 146L70 182L54 208L42 184L26 150L18 112L34 78L28 42L58 10Z" stroke="#231f20" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M62 84L98 98L88 142L58 136L54 102L62 84Z" fill="#231f20"/>
+        <circle cx="76" cy="108" r="5" fill="#ffffff"/>
+      </svg>
+    ) : (
+      <svg viewBox="0 0 120 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="nj-map-svg">
+        <path d="M58 10L86 24L96 54L80 76L104 102L92 146L70 182L54 208L42 184L26 150L18 112L34 78L28 42L58 10Z" stroke="#231f20" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M36 92C44 86 52 98 60 92C68 86 76 98 84 92" stroke="#231f20" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 112C44 106 52 118 60 112C68 106 76 118 84 112" stroke="#231f20" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 132C44 126 52 138 60 132C68 126 76 138 84 132" stroke="#231f20" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    )}
+  </div>
+</article>
+
+<style>
+  .service-area-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-card);
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    gap: 24px;
+    align-items: center;
+    color: var(--color-dark);
+  }
+
+  .service-area-card__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .service-area-card__eyebrow-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .service-area-card__subtitle {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--color-dark);
+  }
+
+  .service-area-card__eyebrow-line {
+    display: block;
+    width: 140px;
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-primary) 0,
+      var(--color-primary) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  }
+
+  .service-area-card__title {
+    font-family: var(--font-display);
+    font-size: 30px;
+    color: var(--color-dark);
+    margin-bottom: 12px;
+  }
+
+  .service-area-card__desc {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--color-body-grey);
+    margin-bottom: 24px;
+  }
+
+  .service-area-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .service-area-card__badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid #d4d4d4;
+    background-color: var(--color-white);
+    color: var(--color-dark);
+  }
+
+  .service-area-card__map {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nj-map-svg {
+    width: 110px;
+    height: auto;
+  }
+
+  @media (max-width: 767px) {
+    .service-area-card {
+      grid-template-columns: 1fr;
+      padding: 24px;
+    }
+
+    .service-area-card__map {
+      justify-content: flex-start;
+    }
+  }
+</style>
