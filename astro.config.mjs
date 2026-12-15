@@ -11,7 +11,13 @@ const apiVersion = env.PUBLIC_SANITY_API_VERSION || '2025-01-01';
 
 // https://astro.build/config
 export default defineConfig({
-  adapter: netlify(),
+  adapter: netlify({
+    devFeatures: {
+      edgeFunctions: false,
+      images: true,
+      environmentVariables: false,
+    },
+  }),
   integrations: [
     ...(projectId
       ? [

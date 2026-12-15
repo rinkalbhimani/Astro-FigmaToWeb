@@ -1,4 +1,6 @@
----
+ ---
+import BackToTop from '../components/ui/BackToTop.astro';
+
 export interface Props {
   title?: string;
   description?: string;
@@ -47,6 +49,7 @@ const {
   <body>
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <slot />
+    <BackToTop />
   </body>
 </html>
 
